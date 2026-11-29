@@ -28,10 +28,8 @@ test('clear screen with color of the palette (integer)', async (t) => {
 
         local.cls(color)
 
-        t.true(contextSpy.beginPath.called)
-        t.true(contextSpy.rect.calledWith(0, 0, local.W, local.H, undefined))
         t.is(contextSpy.fillStyle, colors[color])
-        t.true(contextSpy.fill.called)
+        t.true(contextSpy.fillRect.calledWith(0, 0, local.W, local.H))
 
         sinon.resetHistory(contextSpy)
     })
@@ -43,10 +41,8 @@ test('clear screen with custom color (string)', async (t) => {
 
         local.cls(customColor)
 
-        t.true(contextSpy.beginPath.called)
-        t.true(contextSpy.rect.calledWith(0, 0, local.W, local.H, undefined))
         t.is(contextSpy.fillStyle, customColor)
-        t.true(contextSpy.fill.called)
+        t.true(contextSpy.fillRect.calledWith(0, 0, local.W, local.H))
 
         sinon.resetHistory(contextSpy)
     })

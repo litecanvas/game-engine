@@ -100,27 +100,27 @@ export default function litecanvas(settings = {}) {
 
     /** @type {LitecanvasInstance} */
     const instance = {
-        /** @type {number} elapsed time*/
+        /** @type {number} elapsed time */
         T: 0,
 
-        /** @type {number} frame count*/
+        /** @type {number} frame count */
         F: 0,
 
-        /** @type {number} game screen width*/
+        /** @type {number} game screen width */
         W: 0,
 
-        /** @type {number} game screen height*/
+        /** @type {number} game screen height */
         H: 0,
 
-        /** @type {number} mouse/touch X*/
+        /** @type {number} mouse/touch X */
         MX: -1,
 
-        /** @type {number} mouse/touch Y*/
+        /** @type {number} mouse/touch Y */
         MY: -1,
 
         /** RNG API */
         /**
-         * Generates a pseudo random float between min (inclusive) and max (exclusive)
+         * Generates a pseudo random float between min (inclusive) and max (exclusive).
          *
          * @param {number} [min=0.0]
          * @param {number} [max=1.0]
@@ -450,10 +450,14 @@ export default function litecanvas(settings = {}) {
                 'rectfill() 6th argument must be a number or array of at least 2 numbers'
             )
 
-            beginPath(_ctx)
-
-            _ctx[radii ? 'roundRect' : 'rect'](~~x, ~~y, ~~width, ~~height, radii)
-            instance.fill(color)
+            if (radii) {
+                beginPath(_ctx)
+                _ctx.roundRect(~~x, ~~y, ~~width, ~~height, radii)
+                instance.fill(color)
+            } else {
+                _ctx.fillStyle = getColor(color)
+                _ctx.fillRect(~~x, ~~y, ~~width, ~~height)
+            }
         },
 
         /**
