@@ -1601,7 +1601,10 @@ export default function litecanvas(settings = {}) {
                 _keysDown.delete(lowerCase(event.key))
             })
 
-            on(root, 'blur', () => _keysDown.clear())
+            on(root, 'blur', () => {
+                _keysDown.clear()
+                _keysPress.clear()
+            })
             instance.listen('after:update', () => _keysPress.clear())
 
             instance.def(
